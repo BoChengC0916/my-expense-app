@@ -200,7 +200,7 @@
     }
 
     function esc(str) {
-      var map = {'&':'&','<':'<','>':'>','"':'"',"'":'''};
+      var map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
       return String(str).replace(/[&<>"']/g, function(s) { return map[s]; });
     }
 
