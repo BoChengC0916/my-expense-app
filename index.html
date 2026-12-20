@@ -15,6 +15,9 @@
     header button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
     main { padding: 14px; max-width: 520px; margin: 0 auto; }
     .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-head h3 { margin: 0; font-size: 15px; }
+    .toggle-link { border: none; background: none; color: var(--primary); font-size: 13px; font-weight: 600; padding: 2px 4px; cursor: pointer; }
     .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .type-btn { padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
     .type-btn.active-expense { background: #fee2e2; border-color: var(--red); color: var(--red); }
@@ -38,11 +41,12 @@
     .amt-income { color: var(--green); font-weight: 700; }
     .hint { font-size: 12px; color: var(--sub); margin: 0 0 8px; }
     .bar-wrap { margin-bottom: 10px; }
+    .bar-wrap:last-child { margin-bottom: 0; }
     .bar-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
     .bar-bg { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(3, 1fr); height: 60px; }
-    nav button { border: none; background: none; font-size: 13px; color: var(--sub); font-weight: 600; cursor: pointer; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(2, 1fr); height: 60px; }
+    nav button { border: none; background: none; font-size: 14px; color: var(--sub); font-weight: 600; cursor: pointer; }
     nav button.active { color: var(--primary); }
     .hidden { display: none !important; }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; overflow-y: auto; }
@@ -63,6 +67,7 @@
   </header>
 
   <main>
+    <!-- 頁籤 1：快速記帳 -->
     <section id="tab-add" class="card">
       <div class="type-toggle">
         <button type="button" id="btn-expense" class="type-btn active-expense" onclick="setAddType('支出')">支出</button>
@@ -80,36 +85,43 @@
       <div id="add-status" class="status-msg"></div>
     </section>
 
+    <!-- 頁籤 2：明細與統計（同一頁） -->
     <section id="tab-list" class="hidden">
       <div class="card">
         <label style="margin-top:0">選擇月份</label>
         <input id="month-filter" type="month" onchange="renderListAndStats()" />
       </div>
+
       <div class="card summary-row">
         <div class="summary-item"><small>收入</small><strong id="sum-in" class="amt-income">$0</strong></div>
         <div class="summary-item"><small>支出</small><strong id="sum-out" class="amt-expense">$0</strong></div>
         <div class="summary-item"><small>結餘</small><strong id="sum-net">$0</strong></div>
       </div>
-      <div class="card">
-        <p class="hint">點擊任一筆帳目即可修改或刪除</p>
-        <div id="tx-list">載入中...</div>
-      </div>
-    </section>
 
-    <section id="tab-stats" class="hidden">
       <div class="card">
-        <h3 style="margin:0 0 12px;font-size:16px">本月支出分類佔比</h3>
+        <div class="card-head">
+          <h3>支出分類統計</h3>
+          <button type="button" id="toggle-stats-btn" class="toggle-link" onclick="toggleStats()">收合</button>
+        </div>
         <div id="stats-bars">尚無資料</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>帳目明細</h3>
+          <span class="hint" style="margin:0">點擊可修改或刪除</span>
+        </div>
+        <div id="tx-list">載入中...</div>
       </div>
     </section>
   </main>
 
   <nav>
     <button type="button" id="nav-add" class="active" onclick="switchTab('add')">＋ 記帳</button>
-    <button type="button" id="nav-list" onclick="switchTab('list')">☰ 明細</button>
-    <button type="button" id="nav-stats" onclick="switchTab('stats')">◔ 統計</button>
+    <button type="button" id="nav-list" onclick="switchTab('list')">☰ 明細與統計</button>
   </nav>
 
+  <!-- 編輯帳目視窗 -->
   <div id="edit-modal" class="modal-bg hidden">
     <div class="modal">
       <h3 style="margin:0 0 12px">編輯帳目</h3>
@@ -131,6 +143,7 @@
     </div>
   </div>
 
+  <!-- 設定與分類管理視窗 -->
   <div id="settings-modal" class="modal-bg hidden">
     <div class="modal">
       <h3 style="margin:0 0 10px">連線設定</h3>
@@ -190,6 +203,7 @@
     var editingId = null, editType = '支出', editCat = '';
     var cfgCatType = '支出';
     var draftCats = null;
+    var statsCollapsed = false;
 
     function getLocalDateStr() {
       var d = new Date();
@@ -210,6 +224,12 @@
 
     function getConfig() {
       return { url: safeGet('gas_url'), token: safeGet('gas_token') };
+    }
+
+    function toggleStats() {
+      statsCollapsed = !statsCollapsed;
+      document.getElementById('stats-bars').classList.toggle('hidden', statsCollapsed);
+      document.getElementById('toggle-stats-btn').textContent = statsCollapsed ? '展開' : '收合';
     }
 
     function renderCatGrid(containerId, type, selected, onSelect) {
@@ -246,11 +266,11 @@
     }
 
     function switchTab(tab) {
-      ['add', 'list', 'stats'].forEach(function(t) {
+      ['add', 'list'].forEach(function(t) {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-      if (tab !== 'add') fetchAll();
+      if (tab === 'list') fetchAll();
     }
 
     async function fetchAll() {
