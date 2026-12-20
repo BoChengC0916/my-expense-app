@@ -12,11 +12,11 @@
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 72px; }
     header { background: var(--primary); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
     header h1 { margin: 0; font-size: 18px; }
-    header button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
+    header button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
     main { padding: 14px; max-width: 520px; margin: 0 auto; }
     .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
     .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .type-btn { padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 600; }
+    .type-btn { padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
     .type-btn.active-expense { background: #fee2e2; border-color: var(--red); color: var(--red); }
     .type-btn.active-income { background: #d1fae5; border-color: var(--green); color: var(--green); }
     label { display: block; font-size: 13px; color: var(--sub); margin: 10px 0 4px; }
@@ -24,14 +24,13 @@
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
     .cat-chip { padding: 8px 4px; text-align: center; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 13px; background: #f9fafb; cursor: pointer; }
     .cat-chip.selected { background: #dbeafe; border-color: var(--primary); color: var(--primary); font-weight: 600; }
-    .submit-btn { width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 600; }
+    .submit-btn { width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
     .submit-btn:disabled { opacity: 0.6; }
-    .danger-btn { width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #fecaca; border-radius: 12px; background: #fef2f2; color: var(--red); font-size: 15px; font-weight: 600; }
+    .danger-btn { width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #fecaca; border-radius: 12px; background: #fef2f2; color: var(--red); font-size: 15px; font-weight: 600; cursor: pointer; }
     .summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
     .summary-item small { color: var(--sub); font-size: 12px; display: block; }
     .summary-item strong { font-size: 16px; }
     .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 4px; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
-    .tx-item:active { background: #f9fafb; }
     .tx-item:last-child { border-bottom: none; }
     .tx-left strong { display: block; font-size: 15px; }
     .tx-left small { color: var(--sub); font-size: 12px; }
@@ -43,7 +42,7 @@
     .bar-bg { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--primary); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(3, 1fr); height: 60px; }
-    nav button { border: none; background: none; font-size: 13px; color: var(--sub); font-weight: 600; }
+    nav button { border: none; background: none; font-size: 13px; color: var(--sub); font-weight: 600; cursor: pointer; }
     nav button.active { color: var(--primary); }
     .hidden { display: none !important; }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; overflow-y: auto; }
@@ -51,24 +50,23 @@
     .status-msg { text-align: center; font-size: 13px; color: var(--sub); margin-top: 8px; min-height: 18px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
     .tag { display: inline-flex; align-items: center; gap: 6px; background: #f3f4f6; padding: 6px 10px; border-radius: 999px; font-size: 13px; }
-    .tag button { border: none; background: none; color: var(--sub); font-size: 14px; padding: 0; line-height: 1; }
+    .tag button { border: none; background: none; color: var(--sub); font-size: 14px; padding: 0; line-height: 1; cursor: pointer; }
     .inline-add { display: flex; gap: 8px; margin-top: 6px; }
-    .inline-add button { white-space: nowrap; padding: 0 14px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 600; }
+    .inline-add button { white-space: nowrap; padding: 0 14px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
     hr { border: none; border-top: 1px solid #e5e7eb; margin: 16px 0; }
   </style>
 </head>
 <body>
   <header>
     <h1>生活記帳本</h1>
-    <button onclick="openSettings()">⚙ 設定</button>
+    <button type="button" onclick="openSettings()">⚙ 設定</button>
   </header>
 
   <main>
-    <!-- 頁籤 1：快速記帳 -->
     <section id="tab-add" class="card">
       <div class="type-toggle">
-        <button id="btn-expense" class="type-btn active-expense" onclick="setAddType('支出')">支出</button>
-        <button id="btn-income" class="type-btn" onclick="setAddType('收入')">收入</button>
+        <button type="button" id="btn-expense" class="type-btn active-expense" onclick="setAddType('支出')">支出</button>
+        <button type="button" id="btn-income" class="type-btn" onclick="setAddType('收入')">收入</button>
       </div>
       <label>金額</label>
       <input id="amount" type="number" inputmode="numeric" placeholder="輸入金額" />
@@ -78,11 +76,10 @@
       <input id="date" type="date" />
       <label>備註</label>
       <input id="note" type="text" placeholder="例如：午餐、全聯採買" />
-      <button id="submit-btn" class="submit-btn" onclick="addRecord()">儲存到 Google 試算表</button>
+      <button type="button" id="submit-btn" class="submit-btn" onclick="addRecord()">儲存到 Google 試算表</button>
       <div id="add-status" class="status-msg"></div>
     </section>
 
-    <!-- 頁籤 2：帳目明細 -->
     <section id="tab-list" class="hidden">
       <div class="card">
         <label style="margin-top:0">選擇月份</label>
@@ -99,7 +96,6 @@
       </div>
     </section>
 
-    <!-- 頁籤 3：分類統計 -->
     <section id="tab-stats" class="hidden">
       <div class="card">
         <h3 style="margin:0 0 12px;font-size:16px">本月支出分類佔比</h3>
@@ -109,18 +105,17 @@
   </main>
 
   <nav>
-    <button id="nav-add" class="active" onclick="switchTab('add')">＋ 記帳</button>
-    <button id="nav-list" onclick="switchTab('list')">☰ 明細</button>
-    <button id="nav-stats" onclick="switchTab('stats')">◔ 統計</button>
+    <button type="button" id="nav-add" class="active" onclick="switchTab('add')">＋ 記帳</button>
+    <button type="button" id="nav-list" onclick="switchTab('list')">☰ 明細</button>
+    <button type="button" id="nav-stats" onclick="switchTab('stats')">◔ 統計</button>
   </nav>
 
-  <!-- 編輯帳目視窗 -->
   <div id="edit-modal" class="modal-bg hidden">
     <div class="modal">
       <h3 style="margin:0 0 12px">編輯帳目</h3>
       <div class="type-toggle">
-        <button id="edit-btn-expense" class="type-btn" onclick="setEditType('支出')">支出</button>
-        <button id="edit-btn-income" class="type-btn" onclick="setEditType('收入')">收入</button>
+        <button type="button" id="edit-btn-expense" class="type-btn" onclick="setEditType('支出')">支出</button>
+        <button type="button" id="edit-btn-income" class="type-btn" onclick="setEditType('收入')">收入</button>
       </div>
       <label>金額</label>
       <input id="edit-amount" type="number" inputmode="numeric" />
@@ -130,13 +125,12 @@
       <input id="edit-date" type="date" />
       <label>備註</label>
       <input id="edit-note" type="text" />
-      <button id="edit-save-btn" class="submit-btn" onclick="saveEdit()">儲存修改</button>
-      <button class="danger-btn" onclick="deleteEditingRecord()">刪除這筆帳目</button>
-      <button class="type-btn" style="width:100%;margin-top:8px" onclick="closeEditModal()">取消</button>
+      <button type="button" id="edit-save-btn" class="submit-btn" onclick="saveEdit()">儲存修改</button>
+      <button type="button" class="danger-btn" onclick="deleteEditingRecord()">刪除這筆帳目</button>
+      <button type="button" class="type-btn" style="width:100%;margin-top:8px" onclick="closeEditModal()">取消</button>
     </div>
   </div>
 
-  <!-- 設定與分類管理視窗 -->
   <div id="settings-modal" class="modal-bg hidden">
     <div class="modal">
       <h3 style="margin:0 0 10px">連線設定</h3>
@@ -144,76 +138,102 @@
       <input id="cfg-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
       <label>通行碼 (SECRET_TOKEN)</label>
       <input id="cfg-token" type="password" placeholder="與 Code.gs 相同的通行碼" />
-      <button class="submit-btn" onclick="saveConnection()">儲存連線並同步</button>
+      <button type="button" class="submit-btn" onclick="saveConnection()">儲存連線並同步</button>
 
       <hr />
       <h3 style="margin:0 0 8px">自訂分類（同步至試算表）</h3>
       <div class="type-toggle">
-        <button id="cfg-cat-expense" class="type-btn active-expense" onclick="setCfgCatType('支出')">支出分類</button>
-        <button id="cfg-cat-income" class="type-btn" onclick="setCfgCatType('收入')">收入分類</button>
+        <button type="button" id="cfg-cat-expense" class="type-btn active-expense" onclick="setCfgCatType('支出')">支出分類</button>
+        <button type="button" id="cfg-cat-income" class="type-btn" onclick="setCfgCatType('收入')">收入分類</button>
       </div>
       <div id="cfg-cat-tags" class="tag-list"></div>
       <div class="inline-add">
         <input id="new-cat-name" type="text" placeholder="輸入新分類名稱" />
-        <button onclick="addCategoryItem()">新增</button>
+        <button type="button" onclick="addCategoryItem()">新增</button>
       </div>
-      <button id="save-cats-btn" class="submit-btn" onclick="saveCategoriesToSheet()">儲存分類到試算表</button>
-      <button class="type-btn" style="width:100%;margin-top:8px" onclick="closeSettings()">關閉</button>
+      <button type="button" id="save-cats-btn" class="submit-btn" onclick="saveCategoriesToSheet()">儲存分類到試算表</button>
+      <button type="button" class="type-btn" style="width:100%;margin-top:8px" onclick="closeSettings()">關閉</button>
     </div>
   </div>
 
   <script>
+    window.onerror = function(msg) {
+      var el = document.getElementById('add-status');
+      if (el) el.textContent = '程式錯誤：' + msg;
+    };
+
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
     }
 
-    const DEFAULT_CATS = {
+    function safeGet(k) {
+      try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+
+    var DEFAULT_CATS = {
       '支出': ['餐飲', '採買', '交通', '居住', '日用', '娛樂', '醫療', '其他'],
       '收入': ['薪資', '獎金', '投資', '其他']
     };
 
-    let categories = JSON.parse(localStorage.getItem('cached_cats') || 'null') || DEFAULT_CATS;
-    let records = [];
-    let addType = '支出', addCat = categories['支出'][0] || '餐飲';
-    let editingId = null, editType = '支出', editCat = '';
-    let cfgCatType = '支出';
-    let draftCats = null;
+    var categories = DEFAULT_CATS;
+    try {
+      var savedCats = JSON.parse(safeGet('cached_cats') || 'null');
+      if (savedCats && savedCats['支出'] && savedCats['收入']) categories = savedCats;
+    } catch (e) {}
 
-    // 取得本地日期 (YYYY-MM-DD)，避免 UTC 時差問題
+    var records = [];
+    var addType = '支出';
+    var addCat = (categories['支出'] && categories['支出'][0]) || '餐飲';
+    var editingId = null, editType = '支出', editCat = '';
+    var cfgCatType = '支出';
+    var draftCats = null;
+
     function getLocalDateStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
     }
 
     function esc(str) {
-      return String(str).replace(/[&<>"']/g, s => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[s]));
+      var map = {'&':'&','<':'<','>':'>','"':'"',"'":'''};
+      return String(str).replace(/[&<>"']/g, function(s) { return map[s]; });
     }
 
-    const today = getLocalDateStr();
+    var today = getLocalDateStr();
     document.getElementById('date').value = today;
     document.getElementById('month-filter').value = today.slice(0, 7);
 
     function getConfig() {
-      return {
-        url: localStorage.getItem('gas_url') || '',
-        token: localStorage.getItem('gas_token') || ''
-      };
+      return { url: safeGet('gas_url'), token: safeGet('gas_token') };
     }
 
     function renderCatGrid(containerId, type, selected, onSelect) {
-      const grid = document.getElementById(containerId);
+      var grid = document.getElementById(containerId);
       grid.innerHTML = '';
-      const list = [...(categories[type] || [])];
-      if (selected && !list.includes(selected)) list.push(selected);
-      list.forEach(c => {
-        const div = document.createElement('div');
+      var list = (categories[type] || []).slice();
+      if (selected && list.indexOf(selected) === -1) list.push(selected);
+      list.forEach(function(c) {
+        var div = document.createElement('div');
         div.className = 'cat-chip' + (c === selected ? ' selected' : '');
         div.textContent = c;
-        div.onclick = () => onSelect(c);
+        div.onclick = function() { onSelect(c); };
         grid.appendChild(div);
+      });
+    }
+
+    function renderAddCats() {
+      var list = categories[addType] || [];
+      if (list.indexOf(addCat) === -1) {
+        addCat = list[0] || '其他';
+      }
+      renderCatGrid('cat-grid', addType, addCat, function(c) {
+        addCat = c;
+        renderAddCats();
       });
     }
 
@@ -222,18 +242,11 @@
       addCat = (categories[type] && categories[type][0]) || '其他';
       document.getElementById('btn-expense').className = 'type-btn' + (type === '支出' ? ' active-expense' : '');
       document.getElementById('btn-income').className = 'type-btn' + (type === '收入' ? ' active-income' : '');
-      renderCatGrid('cat-grid', addType, addCat, c => { addCat = c; renderCatGrid('cat-grid', addType, addCat, arguments.callee); });
-    }
-
-    function renderAddCats() {
-      if (!categories[addType]?.includes(addCat)) {
-        addCat = (categories[addType] && categories[addType][0]) || '其他';
-      }
-      renderCatGrid('cat-grid', addType, addCat, c => { addCat = c; renderAddCats(); });
+      renderAddCats();
     }
 
     function switchTab(tab) {
-      ['add', 'list', 'stats'].forEach(t => {
+      ['add', 'list', 'stats'].forEach(function(t) {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
@@ -241,17 +254,19 @@
     }
 
     async function fetchAll() {
-      const { url, token } = getConfig();
-      if (!url) return;
+      var cfg = getConfig();
+      if (!cfg.url) return;
       document.getElementById('tx-list').textContent = '同步中...';
       try {
-        const res = await fetch(`${url}?token=${encodeURIComponent(token)}`);
-        const json = await res.json();
+        var res = await fetch(cfg.url + '?token=' + encodeURIComponent(cfg.token));
+        var json = await res.json();
         if (json.status === 'ok') {
-          records = json.data.sort((a, b) => b.date.localeCompare(a.date) || Number(b.id) - Number(a.id));
+          records = json.data.sort(function(a, b) {
+            return b.date.localeCompare(a.date) || Number(b.id) - Number(a.id);
+          });
           if (json.categories) {
             categories = json.categories;
-            localStorage.setItem('cached_cats', JSON.stringify(categories));
+            safeSet('cached_cats', JSON.stringify(categories));
             renderAddCats();
           }
           renderListAndStats();
@@ -264,30 +279,30 @@
     }
 
     async function addRecord() {
-      const { url, token } = getConfig();
-      if (!url) { openSettings(); return; }
-      const amount = Number(document.getElementById('amount').value);
-      const date = document.getElementById('date').value;
-      const note = document.getElementById('note').value.trim();
+      var cfg = getConfig();
+      if (!cfg.url) { openSettings(); return; }
+      var amount = Number(document.getElementById('amount').value);
+      var date = document.getElementById('date').value;
+      var note = document.getElementById('note').value.trim();
       if (!amount || amount <= 0) { alert('請輸入正確金額'); return; }
 
-      const btn = document.getElementById('submit-btn');
-      const status = document.getElementById('add-status');
+      var btn = document.getElementById('submit-btn');
+      var status = document.getElementById('add-status');
       btn.disabled = true;
       status.textContent = '正在寫入試算表...';
 
       try {
-        const res = await fetch(url, {
+        var res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'add', token, date, type: addType, category: addCat, amount, note })
+          body: JSON.stringify({ action: 'add', token: cfg.token, date: date, type: addType, category: addCat, amount: amount, note: note })
         });
-        const json = await res.json();
+        var json = await res.json();
         if (json.status === 'ok') {
           document.getElementById('amount').value = '';
           document.getElementById('note').value = '';
           status.textContent = '已成功儲存！';
-          setTimeout(() => status.textContent = '', 2000);
+          setTimeout(function() { status.textContent = ''; }, 2000);
         } else {
           status.textContent = '失敗：' + json.message;
         }
@@ -298,9 +313,8 @@
       }
     }
 
-    // --- 編輯帳目 ---
     function openEditModal(id) {
-      const rec = records.find(r => r.id === id);
+      var rec = records.find(function(r) { return r.id === id; });
       if (!rec) return;
       editingId = id;
       editType = rec.type;
@@ -314,16 +328,18 @@
 
     function setEditType(type) {
       editType = type;
-      if (!categories[type]?.includes(editCat)) {
-        editCat = (categories[type] && categories[type][0]) || '其他';
-      }
+      var list = categories[type] || [];
+      if (list.indexOf(editCat) === -1) editCat = list[0] || '其他';
       updateEditTypeUI();
     }
 
     function updateEditTypeUI() {
       document.getElementById('edit-btn-expense').className = 'type-btn' + (editType === '支出' ? ' active-expense' : '');
       document.getElementById('edit-btn-income').className = 'type-btn' + (editType === '收入' ? ' active-income' : '');
-      renderCatGrid('edit-cat-grid', editType, editCat, c => { editCat = c; updateEditTypeUI(); });
+      renderCatGrid('edit-cat-grid', editType, editCat, function(c) {
+        editCat = c;
+        updateEditTypeUI();
+      });
     }
 
     function closeEditModal() {
@@ -332,22 +348,22 @@
     }
 
     async function saveEdit() {
-      const { url, token } = getConfig();
-      const amount = Number(document.getElementById('edit-amount').value);
-      const date = document.getElementById('edit-date').value;
-      const note = document.getElementById('edit-note').value.trim();
+      var cfg = getConfig();
+      var amount = Number(document.getElementById('edit-amount').value);
+      var date = document.getElementById('edit-date').value;
+      var note = document.getElementById('edit-note').value.trim();
       if (!amount || amount <= 0) { alert('請輸入正確金額'); return; }
 
-      const btn = document.getElementById('edit-save-btn');
+      var btn = document.getElementById('edit-save-btn');
       btn.disabled = true;
       btn.textContent = '更新中...';
       try {
-        const res = await fetch(url, {
+        var res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'update', token, id: editingId, date, type: editType, category: editCat, amount, note })
+          body: JSON.stringify({ action: 'update', token: cfg.token, id: editingId, date: date, type: editType, category: editCat, amount: amount, note: note })
         });
-        const json = await res.json();
+        var json = await res.json();
         if (json.status === 'ok') {
           closeEditModal();
           fetchAll();
@@ -364,19 +380,18 @@
 
     async function deleteEditingRecord() {
       if (!confirm('確定要刪除這筆帳目嗎？')) return;
-      const { url, token } = getConfig();
-      await fetch(url, {
+      var cfg = getConfig();
+      await fetch(cfg.url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'delete', token, id: editingId })
+        body: JSON.stringify({ action: 'delete', token: cfg.token, id: editingId })
       });
       closeEditModal();
       fetchAll();
     }
 
-    // --- 設定與分類管理 ---
     function openSettings() {
-      const cfg = getConfig();
+      var cfg = getConfig();
       document.getElementById('cfg-url').value = cfg.url;
       document.getElementById('cfg-token').value = cfg.token;
       draftCats = JSON.parse(JSON.stringify(categories));
@@ -389,8 +404,8 @@
     }
 
     function saveConnection() {
-      localStorage.setItem('gas_url', document.getElementById('cfg-url').value.trim());
-      localStorage.setItem('gas_token', document.getElementById('cfg-token').value.trim());
+      safeSet('gas_url', document.getElementById('cfg-url').value.trim());
+      safeSet('gas_token', document.getElementById('cfg-token').value.trim());
       closeSettings();
       fetchAll();
     }
@@ -403,21 +418,21 @@
     }
 
     function renderCfgCatTags() {
-      const box = document.getElementById('cfg-cat-tags');
+      var box = document.getElementById('cfg-cat-tags');
       box.innerHTML = '';
-      (draftCats[cfgCatType] || []).forEach((c, idx) => {
-        const span = document.createElement('span');
+      (draftCats[cfgCatType] || []).forEach(function(c, idx) {
+        var span = document.createElement('span');
         span.className = 'tag';
-        span.innerHTML = `${esc(c)} <button onclick="removeCategoryItem(${idx})">✕</button>`;
+        span.innerHTML = esc(c) + ' <button type="button" onclick="removeCategoryItem(' + idx + ')">✕</button>';
         box.appendChild(span);
       });
     }
 
     function addCategoryItem() {
-      const input = document.getElementById('new-cat-name');
-      const name = input.value.trim();
+      var input = document.getElementById('new-cat-name');
+      var name = input.value.trim();
       if (!name) return;
-      if (!draftCats[cfgCatType].includes(name)) {
+      if (draftCats[cfgCatType].indexOf(name) === -1) {
         draftCats[cfgCatType].push(name);
         renderCfgCatTags();
       }
@@ -431,21 +446,21 @@
     }
 
     async function saveCategoriesToSheet() {
-      const { url, token } = getConfig();
-      if (!url) { alert('請先儲存 Apps Script 網址'); return; }
-      const btn = document.getElementById('save-cats-btn');
+      var cfg = getConfig();
+      if (!cfg.url) { alert('請先儲存 Apps Script 網址'); return; }
+      var btn = document.getElementById('save-cats-btn');
       btn.disabled = true;
       btn.textContent = '同步分類中...';
       try {
-        const res = await fetch(url, {
+        var res = await fetch(cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveCategories', token, categories: draftCats })
+          body: JSON.stringify({ action: 'saveCategories', token: cfg.token, categories: draftCats })
         });
-        const json = await res.json();
+        var json = await res.json();
         if (json.status === 'ok') {
           categories = json.categories;
-          localStorage.setItem('cached_cats', JSON.stringify(categories));
+          safeSet('cached_cats', JSON.stringify(categories));
           renderAddCats();
           alert('分類已同步到 Google 試算表！');
         } else {
@@ -459,38 +474,36 @@
       }
     }
 
-    // --- 渲染明細與統計 ---
     function renderListAndStats() {
-      const month = document.getElementById('month-filter').value;
-      const filtered = records.filter(r => r.date.startsWith(month));
+      var month = document.getElementById('month-filter').value;
+      var filtered = records.filter(function(r) { return r.date.indexOf(month) === 0; });
 
-      let totalIn = 0, totalOut = 0;
-      const catMap = {};
-      const listEl = document.getElementById('tx-list');
+      var totalIn = 0, totalOut = 0;
+      var catMap = {};
+      var listEl = document.getElementById('tx-list');
       listEl.innerHTML = '';
 
       if (filtered.length === 0) {
         listEl.textContent = '本月尚無紀錄';
       }
 
-      filtered.forEach(r => {
+      filtered.forEach(function(r) {
         if (r.type === '收入') totalIn += r.amount;
         else {
           totalOut += r.amount;
           catMap[r.category] = (catMap[r.category] || 0) + r.amount;
         }
-        const div = document.createElement('div');
+        var div = document.createElement('div');
         div.className = 'tx-item';
-        div.onclick = () => openEditModal(r.id);
-        div.innerHTML = `
-          <div class="tx-left">
-            <strong>${esc(r.category)}${r.note ? ' · ' + esc(r.note) : ''}</strong>
-            <small>${esc(r.date)}</small>
-          </div>
-          <span class="${r.type === '收入' ? 'amt-income' : 'amt-expense'}">
-            ${r.type === '收入' ? '+' : '-'}$${r.amount.toLocaleString()}
-          </span>
-        `;
+        div.onclick = function() { openEditModal(r.id); };
+        div.innerHTML =
+          '<div class="tx-left">' +
+            '<strong>' + esc(r.category) + (r.note ? ' · ' + esc(r.note) : '') + '</strong>' +
+            '<small>' + esc(r.date) + '</small>' +
+          '</div>' +
+          '<span class="' + (r.type === '收入' ? 'amt-income' : 'amt-expense') + '">' +
+            (r.type === '收入' ? '+' : '-') + '$' + r.amount.toLocaleString() +
+          '</span>';
         listEl.appendChild(div);
       });
 
@@ -498,19 +511,19 @@
       document.getElementById('sum-out').textContent = '$' + totalOut.toLocaleString();
       document.getElementById('sum-net').textContent = '$' + (totalIn - totalOut).toLocaleString();
 
-      const statsEl = document.getElementById('stats-bars');
-      const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      var statsEl = document.getElementById('stats-bars');
+      var entries = Object.entries(catMap).sort(function(a, b) { return b[1] - a[1]; });
       if (entries.length === 0) {
         statsEl.textContent = '本月尚無支出資料';
         return;
       }
-      statsEl.innerHTML = entries.map(([cat, amt]) => {
-        const pct = Math.round((amt / totalOut) * 100);
-        return `
-          <div class="bar-wrap">
-            <div class="bar-head"><span>${esc(cat)}</span><span>$${amt.toLocaleString()} (${pct}%)</span></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>`;
+      statsEl.innerHTML = entries.map(function(item) {
+        var cat = item[0], amt = item[1];
+        var pct = Math.round((amt / totalOut) * 100);
+        return '<div class="bar-wrap">' +
+          '<div class="bar-head"><span>' + esc(cat) + '</span><span>$' + amt.toLocaleString() + ' (' + pct + '%)</span></div>' +
+          '<div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+        '</div>';
       }).join('');
     }
 
